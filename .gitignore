@@ -122,3 +122,7 @@ all.config
 
 out/
 newkernel/
+
+# The release patch series is tracked despite the quilt rule above
+!build-tools/patches/
+!build-tools/patches/*.patch

@@ -6,6 +6,8 @@ Maintained Linux 4.19.325 kernel for the Xiaomi Redmi 9A family
 Devices (by codename): `dandelion`, `angelica`, `angelican`, `angelicain`,
 `cattail` (plus the `blossom` recovery codename used by some device checks).
 
+Release images: <https://github.com/plmzaq2112/blossom-4.19-universal/releases>
+
 ## Features
 
 - CPU overclock: big cores 2201 MHz, little cores 1700 MHz, CCI 1248 MHz
@@ -37,17 +39,13 @@ Do not package a freshly built `mt6765.dtb` into a boot image.
 
 ## Building
 
-`build-tools/` contains the release build scripts and the helper scripts
-used during development:
+`build-tools/` contains the release build scripts:
 
 - `build_sashimi.sh` — defconfig + full LTO build + AnyKernel3 packaging
 - `build_o3.sh` — same build with `-O3 -mcpu=cortex-a53+crc+crypto`
 - `run_build.sh` — logging wrapper
 - `pack_boot.py` — repack an Android boot v2 image with a new kernel/DTB
 - `append_cmdline.py` / `edit_cmdline.py` — boot cmdline helpers
-- `refparse.py` — Android boot image parser used to compare reference images
-- `control_build.sh` — experimental control build (fixed base commit)
-- `pack_oc.py` — legacy early boot repacker (superseded by `pack_boot.py`)
 - `patches/` — complete patch series (22 patches) on top of the upstream
   `sashimi` branch
 - `refs/1020boot.dtb` — known-good base DTB used for the release
