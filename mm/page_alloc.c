@@ -7691,19 +7691,17 @@ int __meminit init_per_zone_wmark_min(void)
 	}
 
 	/*
-	 * Low-RAM tuning: reserve ~1% of RAM for the page allocator so kswapd
-	 * runs ahead of direct reclaim, and wake kswapd earlier (0.5% of a
-	 * zone instead of the default 0.1%).  Mathematically derived default
-	 * here is only ~7MB on a 4GB device, which is too tight.
+	 * Keep the allocator reserve at 0.75% of managed memory on Blossom
+	 * while retaining the wider watermark spacing for background reclaim.
 	 */
 	{
-		unsigned long one_percent_kb =
-			(nr_free_buffer_pages() * (PAGE_SIZE >> 10)) / 100;
+		unsigned long reserve_kb =
+			(nr_free_buffer_pages() * (PAGE_SIZE >> 10)) * 3 / 400;
 
 		if (user_min_free_kbytes < 0 &&
-		    one_percent_kb > (unsigned long)min_free_kbytes &&
-		    one_percent_kb <= 65536)
-			min_free_kbytes = (int)one_percent_kb;
+		    reserve_kb > (unsigned long)min_free_kbytes &&
+		    reserve_kb <= 65536)
+			min_free_kbytes = (int)reserve_kb;
 
 		if (watermark_scale_factor < 50)
 			watermark_scale_factor = 50;
